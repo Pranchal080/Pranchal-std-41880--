@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+</head>
+<body>
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      background-color: grey;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+   h1 {
+       align-items: center;
+    }
+     ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            padding: 8px;
+            border-bottom: 1px solid whitesmoke;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .Cart-box {
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .add-btn {
+            padding: 8px 12px;
+            background-color: purple;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+</style>
+<h1>Simple Shopping Cart</h1>
+<div class="Cart-box">
+        <h2>Cart Products</h2>
+        <input type="text" id="taskInput" placeholder="Enter a Product">
+        <button class="add-btn" onclick="addProduct()">Add to Cart</button>
+
+        <ul id="taskList"></ul>
+    </div>
+   <script>
+    function addProduct() {
+            let taskText = document.getElementById("taskInput").value;
+            
+            if (taskText == "") {
+                alert("Please enter Product!");
+                return;
+            }
+            let li = document.createElement("li");
+            li.innerHTML = "<span>" + taskText + "</span>";
+
+            let delBtn = document.createElement("button");
+            delBtn.innerHTML = "Remove";
+            delBtn.className = "del-btn";
+            delBtn.onclick = function() {
+                li.remove();
+            };
+           li.appendChild(delBtn);
+            document.getElementById("taskList").appendChild(li);
+
+            document.getElementById("taskInput").value = ""; 
+        }
+   </script>
+</body>
+</html>
